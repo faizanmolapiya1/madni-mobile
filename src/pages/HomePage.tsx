@@ -11,7 +11,6 @@ import {
   Headphones,
   Tag,
   IndianRupee,
-  SlidersHorizontal,
 } from 'lucide-react';
 import { PageHead } from '../components/PageHead';
 import { ProductCard } from '../components/ProductCard';
@@ -19,7 +18,7 @@ import { MobilePriceFinder } from '../components/MobilePriceFinder';
 import { STORE_CONFIG } from '../config/storeConfig';
 import { ACCESSORY_CATEGORIES, ALL_PRODUCTS, SHOP_BRANDS } from '../data/products';
 import { PRICE_RANGES } from '../utils/format';
-import { BrandName, SortOption } from '../types/product';
+import { BrandName } from '../types/product';
 
 const HERO_SLIDES = [
   {
@@ -52,7 +51,6 @@ const HERO_SLIDES = [
 export const HomePage: React.FC = () => {
   const [heroIndex, setHeroIndex] = useState(0);
   const [selectedBrandFilter, setSelectedBrandFilter] = useState<'All' | BrandName>('All');
-  const [sortBy, setSortBy] = useState<SortOption>('best-selling');
   const carouselRef = useRef<HTMLDivElement>(null);
 
   const latestPhones = useMemo(
@@ -69,22 +67,12 @@ export const HomePage: React.FC = () => {
       list = list.filter((p) => p.brand === selectedBrandFilter);
     }
 
-    switch (sortBy) {
-      case 'price-asc':
-        return [...list].sort((a, b) => a.sellingPrice - b.sellingPrice);
-      case 'price-desc':
-        return [...list].sort((a, b) => b.sellingPrice - a.sellingPrice);
-      case 'newest':
-        return [...list].sort((a, b) => b.launchOrder - a.launchOrder);
-      case 'best-selling':
-      default:
-        return [...list].sort((a, b) => {
-          const scoreA = (a.isBestSeller ? 1000 : 0) + a.reviewsCount;
-          const scoreB = (b.isBestSeller ? 1000 : 0) + b.reviewsCount;
-          return scoreB - scoreA;
-        });
-    }
-  }, [selectedBrandFilter, sortBy]);
+    return [...list].sort((a, b) => {
+      const scoreA = (a.isBestSeller ? 1000 : 0) + a.reviewsCount;
+      const scoreB = (b.isBestSeller ? 1000 : 0) + b.reviewsCount;
+      return scoreB - scoreA;
+    });
+  }, [selectedBrandFilter]);
 
   const accessories = useMemo(
     () => ALL_PRODUCTS.filter((p) => p.category === 'accessory'),
@@ -365,36 +353,15 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ================= BEST SELLING SMARTPHONES (FILTER & SORT GRID) ================= */}
+      {/* ================= BEST SELLING SMARTPHONES (FILTER GRID) ================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-brand-orange mb-1">
-              Customer Favorites
-            </p>
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white">
-              Best Selling Smartphones
-            </h2>
-          </div>
-
-          {/* Sort Dropdown */}
-          <div className="flex items-center gap-2.5 self-start lg:self-auto">
-            <SlidersHorizontal className="w-4 h-4 text-brand-orange" />
-            <label htmlFor="home-sort" className="text-xs font-bold text-slate-300">
-              Sort By:
-            </label>
-            <select
-              id="home-sort"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="px-3.5 py-2 rounded-xl glass-input text-xs sm:text-sm font-semibold"
-            >
-              <option value="best-selling" className="bg-[#0b192c] text-white">Best Selling</option>
-              <option value="price-asc" className="bg-[#0b192c] text-white">Price: Low to High</option>
-              <option value="price-desc" className="bg-[#0b192c] text-white">Price: High to Low</option>
-              <option value="newest" className="bg-[#0b192c] text-white">Newest First</option>
-            </select>
-          </div>
+        <div className="mb-6">
+          <p className="text-xs font-bold uppercase tracking-widest text-brand-orange mb-1">
+            Customer Favorites
+          </p>
+          <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white">
+            Best Selling Smartphones
+          </h2>
         </div>
 
         {/* Category / Brand Filter Pills */}
