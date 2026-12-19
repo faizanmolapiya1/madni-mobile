@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   Heart,
@@ -48,6 +49,15 @@ export const Header: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileMenuOpen]);
   const navigate = useNavigate();
 
   const quickResults = useMemo(() => {
@@ -132,6 +142,7 @@ export const Header: React.FC = () => {
   };
 
   return (
+    <>
     <header className="sticky top-0 z-50 bg-white/[0.11] backdrop-blur-2xl backdrop-saturate-200 border-b border-white/25 shadow-[0_10px_36px_rgba(2,10,28,0.35),inset_0_1px_0_rgba(255,255,255,0.35)]">
       {/* Top Utility Bar */}
       <div className="bg-black/20 text-slate-100 text-xs border-b border-white/15">
@@ -319,16 +330,19 @@ export const Header: React.FC = () => {
           </div>
         </div>
       </nav>
+    </header>
 
-      {/* Mobile Slide-Out Drawer */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+    {/* Mobile Slide-Out Drawer (portaled to document.body so header backdrop-filter cannot clip fixed height) */}
+    {mobileMenuOpen &&
+      typeof document !== 'undefined' &&
+      createPortal(
+        <div className="fixed inset-0 z-[100] lg:hidden flex h-[100dvh]">
           <div
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="relative w-80 max-w-[85vw] glass-panel-strong h-full flex flex-col overflow-y-auto">
-            <div className="p-4 border-b border-white/15 text-white flex items-center justify-between">
+          <div className="relative z-10 w-80 max-w-[85vw] h-[100dvh] bg-[#07162e]/95 backdrop-blur-2xl border-r border-white/20 shadow-2xl flex flex-col overflow-y-auto">
+            <div className="p-4 border-b border-white/15 text-white flex items-center justify-between shrink-0">
               <MadniLogo variant="light" size="sm" />
               <button
                 type="button"
@@ -379,7 +393,7 @@ export const Header: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-4 border-t border-white/15 flex items-center gap-2">
+            <div className="p-4 border-t border-white/15 flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => {
@@ -399,8 +413,9 @@ export const Header: React.FC = () => {
               </Link>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
-    </header>
+    </>
   );
 };
