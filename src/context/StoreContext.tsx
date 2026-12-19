@@ -47,9 +47,9 @@ interface StoreContextValue {
 
 const StoreContext = createContext<StoreContextValue | undefined>(undefined);
 
-const CART_STORAGE_KEY = 'madni_mobile_cart_v1';
-const WISHLIST_STORAGE_KEY = 'madni_mobile_wishlist_v1';
-const ORDERS_STORAGE_KEY = 'madni_mobile_orders_v1';
+const CART_STORAGE_KEY = 'one_mobile_cart_v1';
+const WISHLIST_STORAGE_KEY = 'one_mobile_wishlist_v1';
+const ORDERS_STORAGE_KEY = 'one_mobile_orders_v1';
 
 function readStorage<T>(key: string, fallback: T): T {
   try {

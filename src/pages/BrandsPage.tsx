@@ -31,7 +31,7 @@ export const BrandsPage: React.FC = () => {
       <div>
         <PageHead
           title={`${selectedBrand.name} Smartphones`}
-          description={`Shop genuine ${selectedBrand.name} smartphones at Madni Mobile with official brand warranty.`}
+          description={`Shop genuine ${selectedBrand.name} smartphones at One Mobile with official brand warranty.`}
         />
 
         {/* Brand Banner */}
@@ -80,7 +80,7 @@ export const BrandsPage: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <PageHead
         title="Brand Collections"
-        description="Explore official brand collections at Madni Mobile including Apple, Samsung, Vivo, OPPO, Realme, Redmi, OnePlus, and Motorola."
+        description="Explore official brand collections at One Mobile including Apple, Samsung, Vivo, OPPO, Realme, Redmi, OnePlus, and Motorola."
       />
 
       <div className="mb-6">

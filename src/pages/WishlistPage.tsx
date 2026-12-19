@@ -16,7 +16,7 @@ export const WishlistPage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-      <PageHead title="My Wishlist" description="Your saved smartphones and electronics at Madni Mobile." />
+      <PageHead title="My Wishlist" description="Your saved smartphones and electronics at One Mobile." />
 
       <div className="pb-6 border-b border-white/15">
         <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-white">

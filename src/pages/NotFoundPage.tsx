@@ -87,7 +87,7 @@ export const NotFoundPage: React.FC = () => {
     <div className="relative min-h-screen w-full overflow-x-clip bg-[#2b155b] text-white flex flex-col select-none">
       <PageHead
         title="404 — Page Not Found"
-        description="Page Not Found on MADNI MOBILE. Try refining your search or return to the main store page."
+        description="Page Not Found on ONE MOBILE. Try refining your search or return to the main store page."
       />
 
       {/* Rich Animated Circles, Rings, Bubbles & Glowing Bokeh Background */}

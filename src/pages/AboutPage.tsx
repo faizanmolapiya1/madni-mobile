@@ -10,7 +10,7 @@ export const AboutPage: React.FC = () => {
     <div>
       <PageHead
         title="About Us"
-        description="Learn about MADNI MOBILE — your trusted store for genuine smartphones and mobile electronics."
+        description="Learn about ONE MOBILE — your trusted store for genuine smartphones and mobile electronics."
       />
 
       {/* Hero Banner */}

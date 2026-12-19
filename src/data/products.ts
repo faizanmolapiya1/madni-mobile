@@ -76,7 +76,7 @@ export const ACCESSORY_CATEGORIES: {
 ];
 
 /**
- * Editable Product Catalog for MADNI MOBILE
+ * Editable Product Catalog for ONE MOBILE
  * Store owners can update prices, stock status, specs, and descriptions directly here.
  * Every product uses a unique local image in /public/images/.
  */
@@ -994,7 +994,7 @@ export const ALL_PRODUCTS: Product[] = [
   // ================= ACCESSORIES (8 Unique Categories & Images) =================
   {
     id: 'acc-anc-earbuds',
-    slug: 'madni-airpods-anc-earbuds',
+    slug: 'one-airpods-anc-earbuds',
     name: 'SoundCore Buds Pro ANC Wireless Earbuds',
     brand: 'SoundCore',
     category: 'accessory',
@@ -1030,7 +1030,7 @@ export const ALL_PRODUCTS: Product[] = [
   },
   {
     id: 'acc-bluetooth-headphones',
-    slug: 'madni-studio-anc-headphones',
+    slug: 'one-studio-anc-headphones',
     name: 'SoundCore Studio Over-Ear Bluetooth Headphones',
     brand: 'SoundCore',
     category: 'accessory',
@@ -1064,9 +1064,9 @@ export const ALL_PRODUCTS: Product[] = [
   },
   {
     id: 'acc-amoled-smartwatch',
-    slug: 'madni-pulse-amoled-smartwatch',
-    name: 'Madni Gear Apex AMOLED Smart Watch',
-    brand: 'Madni Gear',
+    slug: 'one-pulse-amoled-smartwatch',
+    name: 'OneGear Apex AMOLED Smart Watch',
+    brand: 'OneGear',
     category: 'accessory',
     accessoryType: 'Smart Watches',
     images: ['/images/acc-smartwatch.jpg'],

@@ -11,7 +11,7 @@ import {
   Twitter,
   ShieldCheck,
 } from 'lucide-react';
-import { MadniLogo } from './BrandLogo';
+import { OneMobileLogo } from './BrandLogo';
 import { STORE_CONFIG } from '../config/storeConfig';
 
 export const Footer: React.FC = () => {
@@ -21,7 +21,7 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
-            <MadniLogo variant="light" size="md" />
+            <OneMobileLogo variant="light" size="md" />
             <p className="text-sm text-slate-300 leading-relaxed max-w-md">
               {STORE_CONFIG.brandName} is your trusted destination for genuine smartphones,
               5G flagships, wearables, and authentic mobile accessories. Enjoy transparent pricing,

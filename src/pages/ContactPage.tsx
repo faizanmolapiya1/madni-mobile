@@ -22,7 +22,7 @@ export const ContactPage: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <PageHead
         title="Contact Us"
-        description="Get in touch with MADNI MOBILE for product enquiries, store visit details, and WhatsApp order assistance."
+        description="Get in touch with ONE MOBILE for product enquiries, store visit details, and WhatsApp order assistance."
       />
 
       <div className="mb-8">

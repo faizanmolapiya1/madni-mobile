@@ -41,10 +41,10 @@ export interface StoreConfig {
 }
 
 export const STORE_CONFIG: StoreConfig = {
-  brandName: 'MADNI MOBILE',
-  shortName: 'MADNI',
+  brandName: 'ONE MOBILE',
+  shortName: 'ONE',
   tagline: 'Smartphones, Wearables & Genuine Mobile Electronics',
-  heroTitle: 'Upgrade Your World with Madni Mobile',
+  heroTitle: 'Upgrade Your World with One Mobile',
   heroSubtitle: 'Discover the Latest Smartphones at Amazing Prices.',
   currencySymbol: '₹',
   freeShippingThreshold: 1999,
@@ -76,7 +76,7 @@ export const STORE_CONFIG: StoreConfig = {
       tag: 'Sample Offer • Mobiles',
       title: 'Exclusive Mobile Deals',
       subtitle: 'Sample promotional savings on flagship & 5G smartphones. Customize discount tiers here.',
-      code: 'MADNI5G',
+      code: 'ONE5G',
       disclaimer: 'Sample promotional banner — update terms & live pricing in storeConfig.ts',
       accentColor: 'navy',
       filterPath: '/products?category=smartphone',

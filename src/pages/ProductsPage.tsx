@@ -187,7 +187,7 @@ export const ProductsPage: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-1.5 pb-2">
       <PageHead
         title={pageHeading}
-        description="Browse genuine smartphones and accessories at Madni Mobile. Filter by brand, price range, RAM, battery, camera, and category."
+        description="Browse genuine smartphones and accessories at One Mobile. Filter by brand, price range, RAM, battery, camera, and category."
       />
 
       {/* Mobile-Only Filter Toggle */}

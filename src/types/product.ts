@@ -9,7 +9,7 @@ export type BrandName =
   | 'Redmi'
   | 'OnePlus'
   | 'Motorola'
-  | 'Madni Gear'
+  | 'OneGear'
   | 'SoundCore'
   | 'AnkerPro'
   | 'ArmorCase';

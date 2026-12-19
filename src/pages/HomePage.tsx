@@ -91,7 +91,7 @@ export const HomePage: React.FC = () => {
     <div>
       <PageHead
         title="Premium Smartphones & Electronics Store"
-        description="Upgrade your world with Madni Mobile. Shop genuine smartphones from Apple, Samsung, Vivo, OPPO, Realme, Redmi, OnePlus, Motorola & mobile accessories."
+        description="Upgrade your world with One Mobile. Shop genuine smartphones from Apple, Samsung, Vivo, OPPO, Realme, Redmi, OnePlus, Motorola & mobile accessories."
       />
 
       {/* ================= HERO SECTION (FROSTED GLASS SHOWCASE) ================= */}

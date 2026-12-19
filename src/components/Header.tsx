@@ -13,7 +13,7 @@ import {
   Truck,
   Sparkles,
 } from 'lucide-react';
-import { MadniLogo } from './BrandLogo';
+import { OneMobileLogo } from './BrandLogo';
 import { useStore } from '../context/StoreContext';
 import { ALL_PRODUCTS } from '../data/products';
 import { formatPrice } from '../utils/format';
@@ -181,7 +181,7 @@ export const Header: React.FC = () => {
             >
               <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
             </button>
-            <MadniLogo variant="light" size="md" />
+            <OneMobileLogo variant="light" size="md" />
           </div>
 
           {/* Search Bar (Desktop & Tablet) */}
@@ -343,7 +343,7 @@ export const Header: React.FC = () => {
           />
           <div className="relative z-10 w-80 max-w-[85vw] h-[100dvh] bg-[#07162e]/95 backdrop-blur-2xl border-r border-white/20 shadow-2xl flex flex-col overflow-y-auto">
             <div className="p-4 border-b border-white/15 text-white flex items-center justify-between shrink-0">
-              <MadniLogo variant="light" size="sm" />
+              <OneMobileLogo variant="light" size="sm" />
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}

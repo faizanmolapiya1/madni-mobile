@@ -1,12 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-interface MadniLogoProps {
+interface OneMobileLogoProps {
   variant?: 'light' | 'dark';
   size?: 'sm' | 'md' | 'lg';
 }
 
-export const MadniLogo: React.FC<MadniLogoProps> = ({ variant = 'dark', size = 'md' }) => {
+export const OneMobileLogo: React.FC<OneMobileLogoProps> = ({ variant = 'dark', size = 'md' }) => {
   const isLight = variant === 'light';
   const iconDim =
     size === 'sm'
@@ -24,7 +24,7 @@ export const MadniLogo: React.FC<MadniLogoProps> = ({ variant = 'dark', size = '
   return (
     <Link to="/" className="inline-flex items-center gap-2 sm:gap-2.5 group focus:outline-none shrink-0">
       <div
-        className={`${iconDim} relative flex items-center justify-center rounded-xl bg-gradient-to-br from-navy-800 via-navy-900 to-black border border-white/15 shadow-md group-hover:scale-105 transition-transform duration-200 shrink-0`}
+        className={`${iconDim} relative flex items-center justify-center rounded-xl bg-gradient-to-br from-[#102b56] via-[#0a1a36] to-[#040a14] border border-white/20 shadow-md group-hover:scale-105 transition-transform duration-200 shrink-0`}
       >
         <svg
           viewBox="0 0 36 36"
@@ -33,19 +33,23 @@ export const MadniLogo: React.FC<MadniLogoProps> = ({ variant = 'dark', size = '
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
-          <rect x="9" y="4" width="18" height="28" rx="4" stroke="#FFFFFF" strokeWidth="2.2" />
+          {/* Sleek Smartphone Frame */}
+          <rect x="9" y="4" width="18" height="28" rx="4" stroke="#FFFFFF" strokeWidth="2.1" />
+          {/* Bottom Orange Gesture Bar */}
+          <path d="M14 27.5H22" stroke="#FF6B00" strokeWidth="2.1" strokeLinecap="round" />
+          {/* Crisp Geometric "1" Emblem inside display */}
           <path
-            d="M14 27H22"
+            d="M15.2 13.8L18.6 10.6V22"
             stroke="#FF6B00"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-          <path
-            d="M13 18V12L18 16L23 12V18"
-            stroke="#FF6B00"
-            strokeWidth="2.2"
+            strokeWidth="2.4"
             strokeLinecap="round"
             strokeLinejoin="round"
+          />
+          <path
+            d="M15.2 22H21.6"
+            stroke="#FFFFFF"
+            strokeWidth="2.1"
+            strokeLinecap="round"
           />
         </svg>
         <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-brand-orange ring-2 ring-white" />
@@ -57,7 +61,7 @@ export const MadniLogo: React.FC<MadniLogoProps> = ({ variant = 'dark', size = '
             isLight ? 'text-white' : 'text-navy-900'
           }`}
         >
-          MADNI{' '}
+          ONE{' '}
           <span className="text-brand-orange">MOBILE</span>
         </span>
         <span
@@ -71,6 +75,8 @@ export const MadniLogo: React.FC<MadniLogoProps> = ({ variant = 'dark', size = '
     </Link>
   );
 };
+
+export const MadniLogo = OneMobileLogo;
 
 const BRAND_LOGO_MAP: Record<string, string> = {
   Apple: '/images/brands/apple.svg',

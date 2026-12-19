@@ -46,7 +46,7 @@ export const CartPage: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
       <PageHead
         title="Shopping Cart"
-        description="Review your selected smartphones and accessories in your Madni Mobile shopping cart."
+        description="Review your selected smartphones and accessories in your One Mobile shopping cart."
       />
 
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/15">

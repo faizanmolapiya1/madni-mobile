@@ -33,7 +33,7 @@ export const AccountModal: React.FC = () => {
             </div>
             <div>
               <h2 className="font-display font-bold text-base">My Account</h2>
-              <p className="text-xs text-slate-300">MADNI MOBILE Member Hub</p>
+              <p className="text-xs text-slate-300">ONE MOBILE Member Hub</p>
             </div>
           </div>
           <button
