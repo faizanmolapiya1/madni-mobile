@@ -12,8 +12,8 @@ export const OneMobileLogo: React.FC<OneMobileLogoProps> = ({ variant = 'dark', 
     size === 'sm'
       ? 'h-8 w-8'
       : size === 'lg'
-      ? 'h-11 w-11'
-      : 'h-8 w-8 sm:h-9 sm:w-9';
+      ? 'h-12 w-12'
+      : 'h-9 w-9 sm:h-10 sm:w-10';
   const titleSize =
     size === 'sm'
       ? 'text-base sm:text-lg'
@@ -24,35 +24,54 @@ export const OneMobileLogo: React.FC<OneMobileLogoProps> = ({ variant = 'dark', 
   return (
     <Link to="/" className="inline-flex items-center gap-2 sm:gap-2.5 group focus:outline-none shrink-0">
       <div
-        className={`${iconDim} relative flex items-center justify-center rounded-xl bg-gradient-to-br from-[#102b56] via-[#0a1a36] to-[#040a14] border border-white/20 shadow-md group-hover:scale-105 transition-transform duration-200 shrink-0`}
+        className={`${iconDim} relative flex items-center justify-center rounded-xl bg-white/95 p-1 border border-white/40 shadow-[0_6px_18px_rgba(15,23,42,0.28)] group-hover:scale-105 transition-transform duration-200 shrink-0`}
       >
         <svg
-          viewBox="0 0 36 36"
-          className="w-5 h-5 sm:w-6 sm:h-6"
+          viewBox="0 0 64 64"
+          className="w-full h-full"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
-          {/* Sleek Smartphone Frame */}
-          <rect x="9" y="4" width="18" height="28" rx="4" stroke="#FFFFFF" strokeWidth="2.1" />
-          {/* Bottom Orange Gesture Bar */}
-          <path d="M14 27.5H22" stroke="#FF6B00" strokeWidth="2.1" strokeLinecap="round" />
-          {/* Crisp Geometric "1" Emblem inside display */}
+          <defs>
+            <linearGradient id="oneCartGrad" x1="10" y1="20" x2="48" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#f4065f" />
+              <stop offset="55%" stopColor="#d60a6c" />
+              <stop offset="100%" stopColor="#8b1270" />
+            </linearGradient>
+            <linearGradient id="onePhoneGrad" x1="26" y1="8" x2="54" y2="38" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#4870ff" />
+              <stop offset="100%" stopColor="#6c2bd9" />
+            </linearGradient>
+          </defs>
+
+          {/* Tilted 3D Smartphone Inside Cart */}
+          <g transform="rotate(33 38 23)">
+            <rect x="29" y="8.5" width="18" height="29" rx="3" fill="#43239c" opacity="0.9" />
+            <rect x="27" y="7" width="18" height="29" rx="3" fill="url(#onePhoneGrad)" />
+            <rect x="29.4" y="10.2" width="13.2" height="19.8" rx="1.2" fill="#FFFFFF" />
+            <rect x="33.8" y="32.2" width="4.4" height="1.5" rx="0.75" fill="#FFFFFF" />
+          </g>
+
+          {/* Shopping Cart Handle, Basket & Rounded Base */}
           <path
-            d="M15.2 13.8L18.6 10.6V22"
-            stroke="#FF6B00"
-            strokeWidth="2.4"
+            d="M11 21H15.5C17 21 18 22 18.5 23.5L23.2 40.5C23.8 42.5 25.4 43.5 27.5 43.5H43.5C45.5 43.5 47.2 42.2 47.8 40.2L51.5 28.5"
+            stroke="url(#oneCartGrad)"
+            strokeWidth="4.6"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           <path
-            d="M15.2 22H21.6"
-            stroke="#FFFFFF"
-            strokeWidth="2.1"
+            d="M27.5 43.5H24C21.8 43.5 20.5 45.2 20.5 47.2C20.5 49.2 21.8 50.8 24 50.8H44.5"
+            stroke="url(#oneCartGrad)"
+            strokeWidth="4.4"
             strokeLinecap="round"
           />
+
+          {/* Cart Wheels */}
+          <circle cx="25.5" cy="54.2" r="3.4" fill="#a80d6b" />
+          <circle cx="41.5" cy="54.2" r="3.4" fill="#90106e" />
         </svg>
-        <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-brand-orange ring-2 ring-white" />
       </div>
 
       <div className="flex flex-col leading-none">
