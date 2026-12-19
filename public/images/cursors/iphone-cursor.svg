@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="screenGrad" x1="6" y1="4" x2="22" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f2d5c"/>
+      <stop offset="55%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#ff6b00"/>
+    </linearGradient>
+    <linearGradient id="frameGrad" x1="5" y1="3" x2="25" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="drop" x="0" y="0" width="32" height="32" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0.8" dy="1.4" stdDeviation="1.1" flood-color="#020617" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+  <g transform="rotate(-24 16 16)" filter="url(#drop)">
+    <!-- Titanium Outer Frame -->
+    <rect x="8.5" y="2.5" width="14" height="26" rx="3.4" fill="#0f172a" stroke="url(#frameGrad)" stroke-width="1.3"/>
+    <!-- Screen -->
+    <rect x="10" y="4" width="11" height="23" rx="2.3" fill="url(#screenGrad)"/>
+    <!-- Glass Glare -->
+    <path d="M10 6.3C10 5 11 4 12.3 4H17.5L10 18V6.3Z" fill="white" fill-opacity="0.22"/>
+    <!-- Dynamic Island -->
+    <rect x="13.2" y="5.1" width="4.6" height="1.4" rx="0.7" fill="#020617"/>
+    <!-- Home Indicator -->
+    <rect x="13.4" y="25.2" width="4.2" height="0.8" rx="0.4" fill="white" fill-opacity="0.85"/>
+  </g>
+</svg>
