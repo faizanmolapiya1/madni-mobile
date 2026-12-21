@@ -32,6 +32,7 @@ const PRIMARY_NAV_LINKS = [
 ];
 
 const SECONDARY_CATEGORY_LINKS = [
+  { label: 'All Brands', to: '/brands' },
   { label: '5G Smartphones', to: '/products?category=smartphone&sort=newest' },
   { label: 'Flagship Phones', to: '/products?category=smartphone&price=above-30000' },
   { label: 'Budget Mobiles', to: '/products?category=smartphone&price=under-10000' },
@@ -41,7 +42,6 @@ const SECONDARY_CATEGORY_LINKS = [
   { label: 'Chargers & Power Banks', to: '/products?category=accessory&accessoryType=Chargers' },
   { label: 'Covers & Screen Guards', to: '/products?category=accessory&accessoryType=Mobile%20Covers' },
   { label: 'Speakers', to: '/products?category=accessory&accessoryType=Speakers' },
-  { label: 'All Brands', to: '/brands' },
 ];
 
 export const Header: React.FC = () => {
