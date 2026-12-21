@@ -51,8 +51,8 @@
       rgba(255, 255, 255, 0.06) 52%,
       rgba(255, 255, 255, 0.12) 100%
     );
-    backdrop-filter: blur(26px) saturate(190%);
-    -webkit-backdrop-filter: blur(26px) saturate(190%);
+    backdrop-filter: blur(16px) saturate(165%);
+    -webkit-backdrop-filter: blur(16px) saturate(165%);
     border: 1px solid rgba(255, 255, 255, 0.28);
     border-top-color: rgba(255, 255, 255, 0.48);
     border-left-color: rgba(255, 255, 255, 0.36);
@@ -69,8 +69,8 @@
       rgba(12, 32, 66, 0.42) 55%,
       rgba(255, 255, 255, 0.11) 100%
     );
-    backdrop-filter: blur(32px) saturate(200%);
-    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    backdrop-filter: blur(20px) saturate(175%);
+    -webkit-backdrop-filter: blur(20px) saturate(175%);
     border: 1px solid rgba(255, 255, 255, 0.3);
     border-top-color: rgba(255, 255, 255, 0.55);
     border-left-color: rgba(255, 255, 255, 0.38);
@@ -89,8 +89,8 @@
       rgba(255, 255, 255, 0.03) 68%,
       rgba(255, 255, 255, 0.14) 100%
     );
-    backdrop-filter: blur(24px) saturate(185%);
-    -webkit-backdrop-filter: blur(24px) saturate(185%);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
     border: 1px solid rgba(255, 255, 255, 0.26);
     border-top-color: rgba(255, 255, 255, 0.48);
     border-left-color: rgba(255, 255, 255, 0.36);

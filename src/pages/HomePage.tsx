@@ -177,6 +177,9 @@ export const HomePage: React.FC = () => {
                 <img
                   src={currentHero.image}
                   alt={currentHero.imageAlt}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                   className={`relative z-10 w-full h-full transition-transform duration-700 hover:scale-105 ${
                     currentHero.isCutout ? 'object-contain p-4 sm:p-6' : 'object-cover'
                   }`}
@@ -253,6 +256,8 @@ export const HomePage: React.FC = () => {
                 <img
                   src={brand.logo}
                   alt={brand.name}
+                  loading="lazy"
+                  decoding="async"
                   className="max-h-5 sm:max-h-6 max-w-full w-auto object-contain group-hover:scale-105 transition-transform duration-200"
                 />
               </div>
@@ -433,6 +438,7 @@ export const HomePage: React.FC = () => {
                     src={cat.image}
                     alt={cat.label}
                     loading="lazy"
+                    decoding="async"
                     className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform"
                   />
                 </div>

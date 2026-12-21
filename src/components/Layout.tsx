@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
@@ -6,7 +6,10 @@ import { WhatsAppFloatingButton } from './WhatsAppFloatingButton';
 import { AccountModal } from './AccountModal';
 import { ToastContainer } from './ToastContainer';
 import { ALL_PRODUCTS, SHOP_BRANDS } from '../data/products';
-import { NotFoundPage } from '../pages/NotFoundPage';
+
+const NotFoundPage = lazy(() =>
+  import('../pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
 
 export const Layout: React.FC = () => {
   const { pathname, search } = useLocation();
@@ -26,7 +29,11 @@ export const Layout: React.FC = () => {
     );
 
   if (isInvalidProduct || isInvalidBrand) {
-    return <NotFoundPage />;
+    return (
+      <Suspense fallback={null}>
+        <NotFoundPage />
+      </Suspense>
+    );
   }
 
   return (

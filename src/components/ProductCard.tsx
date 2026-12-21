@@ -84,7 +84,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, compact = fal
           <img
             src={product.images[0]}
             alt={`${product.brand} ${product.name}`}
-            loading={compact ? 'eager' : 'lazy'}
+            loading="lazy"
+            decoding="async"
             onLoad={() => setImgLoaded(true)}
             className={`max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300 ${
               imgLoaded ? 'opacity-100' : 'opacity-0'

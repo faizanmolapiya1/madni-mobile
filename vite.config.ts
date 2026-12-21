@@ -127,4 +127,14 @@ function http404MiddlewarePlugin(): Plugin {
 
 export default defineConfig({
   plugins: [react(), http404MiddlewarePlugin()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-icons': ['lucide-react'],
+        },
+      },
+    },
+  },
 });
