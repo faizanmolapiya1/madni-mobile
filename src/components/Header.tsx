@@ -31,19 +31,6 @@ const PRIMARY_NAV_LINKS = [
   { label: 'Contact Us', to: '/contact' },
 ];
 
-const SECONDARY_CATEGORY_LINKS = [
-  { label: 'All Brands', to: '/brands' },
-  { label: '5G Smartphones', to: '/products?category=smartphone&sort=newest' },
-  { label: 'Flagship Phones', to: '/products?category=smartphone&price=above-30000' },
-  { label: 'Budget Mobiles', to: '/products?category=smartphone&price=under-10000' },
-  { label: 'Earbuds & Audio', to: '/products?category=accessory&accessoryType=Earbuds' },
-  { label: 'Bluetooth Headphones', to: '/products?category=accessory&accessoryType=Bluetooth%20Headphones' },
-  { label: 'Smart Watches', to: '/products?category=accessory&accessoryType=Smart%20Watches' },
-  { label: 'Chargers & Power Banks', to: '/products?category=accessory&accessoryType=Chargers' },
-  { label: 'Covers & Screen Guards', to: '/products?category=accessory&accessoryType=Mobile%20Covers' },
-  { label: 'Speakers', to: '/products?category=accessory&accessoryType=Speakers' },
-];
-
 function isNavTargetActive(targetTo: string, pathname: string, search: string): boolean {
   const [targetPath, targetQuery] = targetTo.split('?');
   const cleanPath = pathname.replace(/\/+$/, '') || '/';
@@ -390,32 +377,6 @@ export const Header: React.FC = () => {
                       >
                         <span>{item.label}</span>
                         <ChevronRight className={`w-4 h-4 ${active ? 'text-white' : 'text-slate-400'}`} />
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                  Shop Categories
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {SECONDARY_CATEGORY_LINKS.map((cat) => {
-                    const active = isNavTargetActive(cat.to, pathname, search);
-                    return (
-                      <Link
-                        key={cat.label}
-                        to={cat.to}
-                        aria-current={active ? 'page' : undefined}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
-                          active
-                            ? 'bg-brand-orange border-brand-orange text-white font-bold'
-                            : 'bg-white/10 border-white/15 text-slate-100 hover:bg-brand-orange hover:border-brand-orange'
-                        }`}
-                      >
-                        {cat.label}
                       </Link>
                     );
                   })}

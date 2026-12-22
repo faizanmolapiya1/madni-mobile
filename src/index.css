@@ -13,33 +13,6 @@
   h1, h2, h3, h4, .font-display {
     font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
   }
-
-  /* Custom Mini iPhone Mouse Cursor on Desktop Fine-Pointer Devices */
-  @media (hover: hover) and (pointer: fine) {
-    html,
-    body {
-      cursor: url('/images/cursors/iphone-cursor.svg') 6 3, auto;
-    }
-
-    a,
-    button,
-    select,
-    label[for],
-    [role='button'],
-    input[type='range'],
-    input[type='checkbox'],
-    input[type='radio'] {
-      cursor: url('/images/cursors/iphone-pointer.svg') 6 3, pointer;
-    }
-
-    input[type='text'],
-    input[type='search'],
-    input[type='tel'],
-    input[type='email'],
-    textarea {
-      cursor: text;
-    }
-  }
 }
 
 @layer components {
