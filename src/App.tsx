@@ -1,7 +1,6 @@
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { StoreProvider } from './context/StoreContext';
-import { playGlassBreakSound } from './utils/glassSound';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 
@@ -46,17 +45,6 @@ const PageLoader = () => (
 );
 
 export function App() {
-  useEffect(() => {
-    const handleGlobalClick = () => {
-      playGlassBreakSound();
-    };
-
-    document.addEventListener('click', handleGlobalClick, true);
-    return () => {
-      document.removeEventListener('click', handleGlobalClick, true);
-    };
-  }, []);
-
   return (
     <StoreProvider>
       <BrowserRouter>
