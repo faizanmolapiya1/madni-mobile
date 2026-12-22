@@ -307,29 +307,6 @@ export const Header: React.FC = () => {
           </Link>
         </div>
       </nav>
-
-      {/* Secondary Category Navigation Bar */}
-      <nav
-        aria-label="Product categories navigation"
-        className="bg-[#071630] border-b border-[#18325c]"
-      >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 py-2 overflow-x-auto no-scrollbar">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-pink-300 bg-brand-orange/20 border border-brand-orange/30 px-2.5 py-1 rounded-lg shrink-0">
-              Categories
-            </span>
-            {SECONDARY_CATEGORY_LINKS.map((cat) => (
-              <Link
-                key={cat.label}
-                to={cat.to}
-                className="shrink-0 px-3 py-1 rounded-full text-xs font-semibold text-slate-200 bg-[#102952] border border-[#24467c] hover:border-brand-orange hover:bg-brand-orange hover:text-white transition-colors"
-              >
-                {cat.label}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </nav>
     </header>
 
     {/* Mobile Slide-Out Drawer (portaled to document.body) */}

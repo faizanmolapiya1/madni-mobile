@@ -211,7 +211,7 @@ export const ProductsPage: React.FC = () => {
       <div className="grid lg:grid-cols-12 gap-7 items-start">
         {/* Sidebar Filters (Sticky on desktop so scrolling products keeps filters fixed in view) */}
         <aside
-          className={`lg:col-span-3 lg:sticky lg:top-[192px] lg:max-h-[calc(100vh-204px)] lg:overflow-y-auto lg:pr-1 ${
+          className={`lg:col-span-3 lg:sticky lg:top-[148px] lg:max-h-[calc(100vh-164px)] lg:overflow-y-auto lg:pr-1 ${
             mobileFiltersOpen ? 'block' : 'hidden lg:block'
           }`}
         >
