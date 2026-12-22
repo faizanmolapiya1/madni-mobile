@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Heart,
   Menu,
@@ -44,8 +44,36 @@ const SECONDARY_CATEGORY_LINKS = [
   { label: 'Speakers', to: '/products?category=accessory&accessoryType=Speakers' },
 ];
 
+function isNavTargetActive(targetTo: string, pathname: string, search: string): boolean {
+  const [targetPath, targetQuery] = targetTo.split('?');
+  const cleanPath = pathname.replace(/\/+$/, '') || '/';
+  const cleanTarget = targetPath.replace(/\/+$/, '') || '/';
+
+  if (cleanTarget === '/') {
+    return cleanPath === '/';
+  }
+
+  if (cleanPath.toLowerCase() !== cleanTarget.toLowerCase()) {
+    return false;
+  }
+
+  if (!targetQuery) {
+    return true;
+  }
+
+  const currentParams = new URLSearchParams(search);
+  const targetParams = new URLSearchParams(targetQuery);
+  for (const [key, val] of targetParams.entries()) {
+    if (currentParams.get(key) !== val) {
+      return false;
+    }
+  }
+  return true;
+}
+
 export const Header: React.FC = () => {
   const { cartCount, wishlistCount, setAccountOpen } = useStore();
+  const { pathname, search } = useLocation();
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -281,26 +309,35 @@ export const Header: React.FC = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           <ul className="flex items-center gap-1 overflow-x-auto no-scrollbar">
-            {PRIMARY_NAV_LINKS.map((item) => (
-              <li key={item.label} className="shrink-0">
-                <NavLink
-                  to={item.to}
-                  className={({ isActive }) =>
-                    `inline-flex items-center px-3.5 py-2.5 text-[13px] font-semibold transition-colors border-b-2 ${
-                      isActive && item.to === '/'
-                        ? 'border-brand-orange text-brand-orange'
-                        : 'border-transparent text-slate-100 hover:text-brand-orange hover:border-brand-orange/60'
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              </li>
-            ))}
+            {PRIMARY_NAV_LINKS.map((item) => {
+              const active = isNavTargetActive(item.to, pathname, search);
+              return (
+                <li key={item.label} className="shrink-0">
+                  <Link
+                    to={item.to}
+                    aria-current={active ? 'page' : undefined}
+                    className={`inline-flex items-center px-3.5 py-2.5 text-[13px] transition-colors border-b-2 ${
+                      active
+                        ? 'border-brand-orange text-brand-orange bg-white/[0.06] font-bold'
+                        : 'border-transparent font-semibold text-slate-100 hover:text-brand-orange hover:border-brand-orange/60'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
           <Link
             to="/products?sort=best-selling"
-            className="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-brand-orange hover:text-pink-300 transition-colors pl-4"
+            aria-current={
+              isNavTargetActive('/products?sort=best-selling', pathname, search) ? 'page' : undefined
+            }
+            className={`shrink-0 inline-flex items-center gap-1.5 text-xs font-bold transition-colors pl-4 py-2.5 border-b-2 ${
+              isNavTargetActive('/products?sort=best-selling', pathname, search)
+                ? 'border-brand-orange text-brand-orange'
+                : 'border-transparent text-brand-orange hover:text-pink-300'
+            }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Hot Deals</span>
@@ -337,17 +374,25 @@ export const Header: React.FC = () => {
                   Main Menu
                 </p>
                 <div className="space-y-1">
-                  {PRIMARY_NAV_LINKS.map((item) => (
-                    <Link
-                      key={item.label}
-                      to={item.to}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10"
-                    >
-                      <span>{item.label}</span>
-                      <ChevronRight className="w-4 h-4 text-slate-400" />
-                    </Link>
-                  ))}
+                  {PRIMARY_NAV_LINKS.map((item) => {
+                    const active = isNavTargetActive(item.to, pathname, search);
+                    return (
+                      <Link
+                        key={item.label}
+                        to={item.to}
+                        aria-current={active ? 'page' : undefined}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition-colors ${
+                          active
+                            ? 'bg-brand-orange text-white font-bold shadow-sm'
+                            : 'font-semibold text-white hover:bg-white/10'
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        <ChevronRight className={`w-4 h-4 ${active ? 'text-white' : 'text-slate-400'}`} />
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -356,16 +401,24 @@ export const Header: React.FC = () => {
                   Shop Categories
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {SECONDARY_CATEGORY_LINKS.map((cat) => (
-                    <Link
-                      key={cat.label}
-                      to={cat.to}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 border border-white/15 text-slate-100 hover:bg-brand-orange hover:border-brand-orange transition-colors"
-                    >
-                      {cat.label}
-                    </Link>
-                  ))}
+                  {SECONDARY_CATEGORY_LINKS.map((cat) => {
+                    const active = isNavTargetActive(cat.to, pathname, search);
+                    return (
+                      <Link
+                        key={cat.label}
+                        to={cat.to}
+                        aria-current={active ? 'page' : undefined}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                          active
+                            ? 'bg-brand-orange border-brand-orange text-white font-bold'
+                            : 'bg-white/10 border-white/15 text-slate-100 hover:bg-brand-orange hover:border-brand-orange'
+                        }`}
+                      >
+                        {cat.label}
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
             </div>
