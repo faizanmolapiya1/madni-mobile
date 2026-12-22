@@ -143,9 +143,9 @@ export const Header: React.FC = () => {
 
   return (
     <>
-    <header className="sticky top-0 z-50 bg-white/[0.11] backdrop-blur-2xl backdrop-saturate-200 border-b border-white/25 shadow-[0_10px_36px_rgba(2,10,28,0.35),inset_0_1px_0_rgba(255,255,255,0.35)]">
+    <header className="sticky top-0 z-50 bg-[#091d3e] border-b border-[#1f3e6e] shadow-[0_8px_24px_rgba(2,8,22,0.45)]">
       {/* Top Utility Bar */}
-      <div className="bg-black/20 text-slate-100 text-xs border-b border-white/15">
+      <div className="bg-[#061329] text-slate-100 text-xs border-b border-[#18325c]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 truncate">
             <span className="inline-flex items-center gap-1.5 text-slate-200">
@@ -237,7 +237,7 @@ export const Header: React.FC = () => {
 
             <Link
               to="/cart"
-              className="relative flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-brand-orange/90 border border-orange-300/40 text-white hover:bg-brand-orange transition-colors shadow-lg shadow-brand-orange/25"
+              className="relative flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-brand-orange/90 border border-pink-300/40 text-white hover:bg-brand-orange transition-colors shadow-lg shadow-brand-orange/25"
               aria-label="Shopping Cart"
             >
               <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -300,7 +300,7 @@ export const Header: React.FC = () => {
           </ul>
           <Link
             to="/products?sort=best-selling"
-            className="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-brand-orange hover:text-orange-300 transition-colors pl-4"
+            className="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-brand-orange hover:text-pink-300 transition-colors pl-4"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Hot Deals</span>
@@ -311,18 +311,18 @@ export const Header: React.FC = () => {
       {/* Secondary Category Navigation Bar */}
       <nav
         aria-label="Product categories navigation"
-        className="bg-black/20 border-b border-white/10"
+        className="bg-[#071630] border-b border-[#18325c]"
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 py-2 overflow-x-auto no-scrollbar">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-orange-300 bg-brand-orange/20 border border-brand-orange/30 px-2.5 py-1 rounded-lg shrink-0">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-pink-300 bg-brand-orange/20 border border-brand-orange/30 px-2.5 py-1 rounded-lg shrink-0">
               Categories
             </span>
             {SECONDARY_CATEGORY_LINKS.map((cat) => (
               <Link
                 key={cat.label}
                 to={cat.to}
-                className="shrink-0 px-3 py-1 rounded-full text-xs font-semibold text-slate-200 bg-white/[0.08] border border-white/15 hover:border-brand-orange hover:bg-brand-orange/20 hover:text-white transition-colors"
+                className="shrink-0 px-3 py-1 rounded-full text-xs font-semibold text-slate-200 bg-[#102952] border border-[#24467c] hover:border-brand-orange hover:bg-brand-orange hover:text-white transition-colors"
               >
                 {cat.label}
               </Link>
@@ -332,16 +332,16 @@ export const Header: React.FC = () => {
       </nav>
     </header>
 
-    {/* Mobile Slide-Out Drawer (portaled to document.body so header backdrop-filter cannot clip fixed height) */}
+    {/* Mobile Slide-Out Drawer (portaled to document.body) */}
     {mobileMenuOpen &&
       typeof document !== 'undefined' &&
       createPortal(
         <div className="fixed inset-0 z-[100] lg:hidden flex h-[100dvh]">
           <div
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/75"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="relative z-10 w-80 max-w-[85vw] h-[100dvh] bg-[#07162e]/95 backdrop-blur-2xl border-r border-white/20 shadow-2xl flex flex-col overflow-y-auto">
+          <div className="relative z-10 w-80 max-w-[85vw] h-[100dvh] bg-[#081936] border-r border-[#1f3e6e] shadow-2xl flex flex-col overflow-y-auto">
             <div className="p-4 border-b border-white/15 text-white flex items-center justify-between shrink-0">
               <OneMobileLogo variant="light" size="sm" />
               <button

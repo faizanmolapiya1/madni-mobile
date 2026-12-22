@@ -47,7 +47,7 @@ export const PrivacyPolicyPage: React.FC = () => {
             <h2 className="font-display font-bold text-base text-white">3. Data Security &amp; Contact</h2>
             <p>
               For privacy questions or store policy updates, reach us at{' '}
-              <strong className="text-orange-300">{STORE_CONFIG.contact.emailPlaceholder}</strong>.
+              <strong className="text-pink-300">{STORE_CONFIG.contact.emailPlaceholder}</strong>.
             </p>
           </section>
         </div>

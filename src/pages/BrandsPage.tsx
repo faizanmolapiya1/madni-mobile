@@ -36,7 +36,7 @@ export const BrandsPage: React.FC = () => {
 
         {/* Brand Banner */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-          <div className={`rounded-3xl bg-gradient-to-r ${selectedBrand.accentBg} backdrop-blur-xl border border-white/20 text-white p-7 sm:p-10 shadow-2xl`}>
+          <div className={`rounded-3xl bg-gradient-to-r ${selectedBrand.accentBg} border border-[#26497e] text-white p-7 sm:p-10 shadow-xl`}>
             <Link
               to="/brands"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-white/80 hover:text-white mb-4"

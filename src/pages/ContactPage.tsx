@@ -34,7 +34,7 @@ export const ContactPage: React.FC = () => {
         </h1>
         <p className="text-sm text-slate-300 mt-1">
           Store contact placeholders are configured in{' '}
-          <code className="bg-white/10 border border-white/15 px-1.5 py-0.5 rounded text-orange-300">
+          <code className="bg-white/10 border border-white/15 px-1.5 py-0.5 rounded text-pink-300">
             src/config/storeConfig.ts
           </code>.
         </p>

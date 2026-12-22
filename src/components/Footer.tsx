@@ -16,7 +16,7 @@ import { STORE_CONFIG } from '../config/storeConfig';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-white/[0.08] backdrop-blur-2xl backdrop-saturate-200 text-slate-200 border-t border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.32)] mt-5">
+    <footer className="bg-[#081730] text-slate-200 border-t border-[#1d3b6a] mt-5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Brand Info */}

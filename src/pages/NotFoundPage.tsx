@@ -34,7 +34,7 @@ const GLOW_ORBS = [
   { top: '46%', right: '18%', size: 'w-52 h-52 sm:w-72 sm:h-72', color: 'bg-pink-400/25', delay: '0.9s' },
   { bottom: '18%', left: '34%', size: 'w-56 h-56 sm:w-80 sm:h-80', color: 'bg-cyan-400/20', delay: '4s' },
   { bottom: '4%', left: '-5%', size: 'w-60 h-60 sm:w-80 sm:h-80', color: 'bg-indigo-400/30', delay: '2.7s' },
-  { bottom: '6%', right: '-5%', size: 'w-60 h-60 sm:w-80 sm:h-80', color: 'bg-orange-400/20', delay: '1.2s' },
+  { bottom: '6%', right: '-5%', size: 'w-60 h-60 sm:w-80 sm:h-80', color: 'bg-pink-400/20', delay: '1.2s' },
 ];
 
 const MINI_DOTS = [
@@ -174,7 +174,7 @@ export const NotFoundPage: React.FC = () => {
       <main className="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 py-10 sm:py-14">
         <div className="w-full max-w-2xl mx-auto flex flex-col items-center text-center animate-fadeInUp">
           {/* Glowing Frosted Card Container */}
-          <div className="w-full rounded-3xl bg-white/[0.09] backdrop-blur-2xl border border-white/25 border-t-white/45 shadow-[0_24px_70px_rgba(18,9,51,0.55),inset_0_1px_1px_rgba(255,255,255,0.4)] px-5 py-7 sm:px-10 sm:py-9">
+          <div className="w-full rounded-3xl bg-[#271357]/90 border border-white/20 shadow-[0_24px_60px_rgba(18,9,51,0.55)] px-5 py-7 sm:px-10 sm:py-9">
             {/* Centerpiece 404 Broken Robot Illustration */}
             <div className="relative w-full max-w-[430px] mx-auto">
               {/* Soft Warm Halo Behind Robot */}
@@ -378,7 +378,7 @@ export const NotFoundPage: React.FC = () => {
                 </Link>
                 <Link
                   to="/products?category=smartphone"
-                  className="group inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-brand-orange/90 hover:bg-brand-orange border border-orange-300/45 text-white font-bold text-xs sm:text-sm tracking-wide uppercase shadow-[0_10px_25px_rgba(255,107,0,0.35)] hover:scale-105 active:scale-95 transition-all duration-200"
+                  className="group inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-brand-orange/90 hover:bg-brand-orange border border-pink-300/45 text-white font-bold text-xs sm:text-sm tracking-wide uppercase shadow-[0_10px_25px_rgba(255,107,0,0.35)] hover:scale-105 active:scale-95 transition-all duration-200"
                 >
                   <Smartphone className="w-4 h-4" />
                   <span>EXPLORE MOBILES</span>

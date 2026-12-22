@@ -476,7 +476,7 @@ export const AdvancedFilterSidebar: React.FC<AdvancedFilterSidebarProps> = ({
                 key={chip.label}
                 type="button"
                 onClick={chip.onRemove}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-orange/25 border border-orange-300/40 text-white text-[11px] font-semibold hover:bg-brand-orange transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-orange/25 border border-pink-300/40 text-white text-[11px] font-semibold hover:bg-brand-orange transition-colors"
               >
                 <span>{chip.label}</span>
                 <X className="w-3 h-3" />

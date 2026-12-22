@@ -168,7 +168,7 @@ export const ProductDetailsPage: React.FC = () => {
                 className={`max-h-full max-w-full object-contain transition-transform duration-300 ${activeView.zoomClass}`}
               />
 
-              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-navy-900/85 backdrop-blur-md text-[11px] font-semibold text-white">
+              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#091a36] text-[11px] font-semibold text-white">
                 <ZoomIn className="w-3.5 h-3.5 text-brand-orange" />
                 {activeView.label}
               </span>
@@ -206,7 +206,7 @@ export const ProductDetailsPage: React.FC = () => {
           <div className="lg:col-span-7 space-y-6">
             <div>
               <div className="flex flex-wrap items-center gap-2.5 mb-2">
-                <span className="px-2.5 py-1 rounded-md bg-brand-orange/25 border border-brand-orange/40 text-orange-200 text-xs font-bold uppercase tracking-wider">
+                <span className="px-2.5 py-1 rounded-md bg-brand-orange/25 border border-brand-orange/40 text-pink-200 text-xs font-bold uppercase tracking-wider">
                   {product.brand}
                 </span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-400/15 border border-amber-300/30 text-amber-300 text-xs font-bold">
@@ -295,7 +295,7 @@ export const ProductDetailsPage: React.FC = () => {
                       }`}
                     >
                       <p className="text-xs font-bold">{variant.label}</p>
-                      <p className={`text-[11px] ${active ? 'text-orange-200' : 'text-slate-300'}`}>
+                      <p className={`text-[11px] ${active ? 'text-pink-200' : 'text-slate-300'}`}>
                         {formatPrice(variant.sellingPrice)}
                       </p>
                     </button>
@@ -388,7 +388,7 @@ export const ProductDetailsPage: React.FC = () => {
                 key={spec.label}
                 className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 glass-panel rounded-xl px-4 py-3"
               >
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-300">
+                <span className="text-xs font-bold uppercase tracking-wider text-pink-300">
                   {spec.label}
                 </span>
                 <span className="text-sm font-semibold text-white sm:text-right">

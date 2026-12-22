@@ -103,7 +103,7 @@ export const HomePage: React.FC = () => {
           <div className="grid lg:grid-cols-12 gap-8 items-center relative z-10">
             {/* Hero Text */}
             <div className="lg:col-span-6 space-y-5 animate-fadeInUp">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel text-xs font-bold text-orange-300">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel text-xs font-bold text-pink-300">
                 <Sparkles className="w-3.5 h-3.5 text-brand-orange" />
                 <span>{currentHero.badge}</span>
               </div>
@@ -119,7 +119,7 @@ export const HomePage: React.FC = () => {
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 pt-2">
                 <Link
                   to={currentHero.primaryCta.to}
-                  className="inline-flex items-center gap-1.5 sm:gap-2 px-4 py-2 sm:px-6 sm:py-3 rounded-lg sm:rounded-xl bg-brand-orange/95 border border-orange-300/40 text-white font-bold text-xs sm:text-sm hover:bg-brand-orange shadow-lg shadow-brand-orange/30 hover:scale-[1.02] transition-all"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 px-4 py-2 sm:px-6 sm:py-3 rounded-lg sm:rounded-xl bg-brand-orange/95 border border-pink-300/40 text-white font-bold text-xs sm:text-sm hover:bg-brand-orange shadow-lg shadow-brand-orange/30 hover:scale-[1.02] transition-all"
                 >
                   <span>{currentHero.primaryCta.label}</span>
                   <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -378,7 +378,7 @@ export const HomePage: React.FC = () => {
               onClick={() => setSelectedBrandFilter(brand)}
               className={`shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-all ${
                 selectedBrandFilter === brand
-                  ? 'bg-brand-orange text-white shadow-md shadow-brand-orange/30 border border-orange-300/40'
+                  ? 'bg-brand-orange text-white shadow-md shadow-brand-orange/30 border border-pink-300/40'
                   : 'glass-panel text-slate-200 hover:border-brand-orange hover:text-white'
               }`}
             >
@@ -472,7 +472,7 @@ export const HomePage: React.FC = () => {
           </div>
           <span className="text-xs text-slate-300">
             Sample promotional banners — customizable in{' '}
-            <code className="bg-white/10 border border-white/15 px-1.5 py-0.5 rounded text-orange-300">
+            <code className="bg-white/10 border border-white/15 px-1.5 py-0.5 rounded text-pink-300">
               storeConfig.ts
             </code>
           </span>
@@ -482,15 +482,15 @@ export const HomePage: React.FC = () => {
           {STORE_CONFIG.sampleOffers.map((offer, index) => {
             const tintClass =
               offer.accentColor === 'orange'
-                ? 'from-brand-orange/35 via-orange-600/20 to-white/[0.06] border-orange-400/35'
+                ? 'from-[#3a1d17] via-[#17223e] to-[#0b1f3f] border-orange-500/40'
                 : offer.accentColor === 'slate'
-                ? 'from-slate-500/25 via-navy-800/40 to-white/[0.06] border-white/20'
-                : 'from-blue-600/30 via-navy-800/40 to-white/[0.06] border-blue-300/25';
+                ? 'from-[#172947] via-[#102242] to-[#0b1f3f] border-[#26497e]'
+                : 'from-[#122e5c] via-[#0e2449] to-[#0b1f3f] border-blue-400/35';
 
             return (
               <div
                 key={offer.id}
-                className={`rounded-2xl bg-gradient-to-br ${tintClass} backdrop-blur-xl border p-6 flex flex-col justify-between shadow-[0_12px_36px_rgba(2,8,23,0.45)] hover:-translate-y-1 transition-all ${
+                className={`rounded-2xl bg-gradient-to-br ${tintClass} border p-6 flex flex-col justify-between shadow-lg hover:-translate-y-1 transition-all ${
                   index === 0 ? 'lg:col-span-2' : ''
                 }`}
               >
@@ -500,7 +500,7 @@ export const HomePage: React.FC = () => {
                       <Tag className="w-3 h-3 text-brand-orange" />
                       {offer.tag}
                     </span>
-                    <span className="text-[11px] font-mono bg-black/35 border border-white/15 px-2.5 py-1 rounded-md text-orange-200">
+                    <span className="text-[11px] font-mono bg-black/35 border border-white/15 px-2.5 py-1 rounded-md text-pink-200">
                       Sample Code: {offer.code}
                     </span>
                   </div>

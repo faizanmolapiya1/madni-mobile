@@ -13,7 +13,7 @@ export const SHOP_BRANDS: BrandMeta[] = [
   { name: 'Samsung', slug: 'samsung', tagline: 'Galaxy S, A & 5G Series', accentBg: 'from-navy-900 to-blue-900', logo: '/images/brands/samsung.svg' },
   { name: 'Vivo', slug: 'vivo', tagline: 'ZEISS Portrait & V Series', accentBg: 'from-blue-900 to-navy-900', logo: '/images/brands/vivo.svg' },
   { name: 'OPPO', slug: 'oppo', tagline: 'Find & Reno AI Phones', accentBg: 'from-emerald-900 to-navy-900', logo: '/images/brands/oppo.svg' },
-  { name: 'Realme', slug: 'realme', tagline: 'GT Performance & Pro+', accentBg: 'from-amber-600 to-orange-600', logo: '/images/brands/realme.svg' },
+  { name: 'Realme', slug: 'realme', tagline: 'GT Performance & Pro+', accentBg: 'from-amber-600 to-pink-600', logo: '/images/brands/realme.svg' },
   { name: 'Redmi', slug: 'redmi', tagline: 'Note & Value 5G Stars', accentBg: 'from-navy-800 to-brand-orange', logo: '/images/brands/redmi.svg' },
   { name: 'OnePlus', slug: 'oneplus', tagline: 'Flagship & Nord Series', accentBg: 'from-red-900 to-navy-900', logo: '/images/brands/oneplus.svg' },
   { name: 'Motorola', slug: 'motorola', tagline: 'Edge Curved & Moto G 5G', accentBg: 'from-indigo-900 to-navy-900', logo: '/images/brands/motorola.svg' },

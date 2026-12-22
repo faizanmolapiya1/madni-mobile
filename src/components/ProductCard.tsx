@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Heart, ShoppingCart, Star, Zap } from 'lucide-react';
 import { Product } from '../types/product';
@@ -13,7 +13,6 @@ interface ProductCardProps {
 export const ProductCard: React.FC<ProductCardProps> = ({ product, compact = false }) => {
   const { addToCart, toggleWishlist, isInWishlist } = useStore();
   const navigate = useNavigate();
-  const [imgLoaded, setImgLoaded] = useState(false);
 
   const wishlisted = isInWishlist(product.id);
   const discount = getDiscountPercent(product.originalPrice, product.sellingPrice);
@@ -58,7 +57,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, compact = fal
             </span>
           )}
           {product.shortTag && (
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-navy-900/90 backdrop-blur-md text-white">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#0a1d3a] text-white">
               {product.shortTag}
             </span>
           )}
@@ -69,27 +68,23 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, compact = fal
           type="button"
           onClick={handleWishlist}
           aria-label={wishlisted ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
-          className={`absolute top-2.5 right-2.5 z-10 w-9 h-9 rounded-full flex items-center justify-center transition-all shadow-sm backdrop-blur-md ${
+          className={`absolute top-2.5 right-2.5 z-10 w-9 h-9 rounded-full flex items-center justify-center transition-all shadow-sm ${
             wishlisted
               ? 'bg-rose-500 text-white scale-105'
-              : 'bg-navy-900/15 text-navy-900 hover:text-rose-500 hover:bg-white'
+              : 'bg-slate-100 text-navy-900 border border-slate-200 hover:text-rose-500 hover:bg-white'
           }`}
         >
           <Heart className={`w-4 h-4 ${wishlisted ? 'fill-current' : ''}`} />
         </button>
 
-        {/* Image with shimmer placeholder */}
+        {/* Image */}
         <div className="relative h-44 sm:h-48 w-full flex items-center justify-center">
-          {!imgLoaded && <div className="absolute inset-4 rounded-xl image-shimmer" />}
           <img
             src={product.images[0]}
             alt={`${product.brand} ${product.name}`}
             loading="lazy"
             decoding="async"
-            onLoad={() => setImgLoaded(true)}
-            className={`max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300 ${
-              imgLoaded ? 'opacity-100' : 'opacity-0'
-            }`}
+            className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
           />
         </div>
       </Link>
@@ -98,7 +93,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, compact = fal
       <div className="pt-3.5 px-1 pb-1 flex-1 flex flex-col justify-between gap-3">
         <div>
           <div className="flex items-center justify-between gap-2 mb-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-orange-300">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-pink-300">
               {product.brand}
             </span>
             <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-300 bg-amber-400/15 border border-amber-300/25 px-1.5 py-0.5 rounded-md">
@@ -139,7 +134,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, compact = fal
               type="button"
               onClick={handleAddToCart}
               disabled={!product.inStock}
-              className="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-white/15 backdrop-blur-md border border-white/30 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45)] text-white text-[11px] font-bold whitespace-nowrap hover:bg-white/25 active:scale-[0.98] transition-all disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-[#142d57] border border-[#2a4d86] text-white text-[11px] font-bold whitespace-nowrap hover:bg-[#1c3d75] active:scale-[0.98] transition-all disabled:opacity-50"
             >
               <ShoppingCart className="w-3 h-3 shrink-0" />
               <span>Add to Cart</span>
@@ -148,7 +143,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, compact = fal
               type="button"
               onClick={handleBuyNow}
               disabled={!product.inStock}
-              className="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-brand-orange/85 backdrop-blur-md border border-orange-200/45 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_14px_rgba(255,107,0,0.28)] text-white text-[11px] font-bold whitespace-nowrap hover:bg-brand-orange active:scale-[0.98] transition-all disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-brand-orange border border-orange-400/50 shadow-sm text-white text-[11px] font-bold whitespace-nowrap hover:bg-brand-orangeHover active:scale-[0.98] transition-all disabled:opacity-50"
             >
               <Zap className="w-3 h-3 shrink-0" />
               <span>Buy Now</span>

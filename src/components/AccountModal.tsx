@@ -22,7 +22,7 @@ export const AccountModal: React.FC = () => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
-        className="fixed inset-0 bg-black/70 backdrop-blur-md"
+        className="fixed inset-0 bg-black/75"
         onClick={() => setAccountOpen(false)}
       />
       <div className="relative w-full max-w-md glass-panel-strong rounded-3xl overflow-hidden z-10 animate-fadeInUp text-white">
@@ -49,7 +49,7 @@ export const AccountModal: React.FC = () => {
         <div className="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
           {!signedIn ? (
             <form onSubmit={handleQuickSignIn} className="space-y-3 glass-panel p-4 rounded-2xl">
-              <p className="text-xs font-bold uppercase tracking-wider text-orange-300">
+              <p className="text-xs font-bold uppercase tracking-wider text-pink-300">
                 Quick Demo Sign-In
               </p>
               <input
@@ -86,7 +86,7 @@ export const AccountModal: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSignedIn(false)}
-                className="text-xs font-semibold text-orange-300 hover:underline"
+                className="text-xs font-semibold text-pink-300 hover:underline"
               >
                 Switch
               </button>

@@ -107,7 +107,7 @@ export const CartPage: React.FC = () => {
                 </Link>
 
                 <div className="flex-1 min-w-0">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-orange-300">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-pink-300">
                     {item.product.brand}
                   </p>
                   <Link

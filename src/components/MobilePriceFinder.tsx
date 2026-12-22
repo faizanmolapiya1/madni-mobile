@@ -152,7 +152,7 @@ export const MobilePriceFinder: React.FC = () => {
         {/* Submit CTA */}
         <button
           type="submit"
-          className="w-full py-2.5 sm:py-3.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover border border-orange-300/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_8px_22px_rgba(255,107,0,0.3)] text-white font-bold text-xs sm:text-sm transition-all active:scale-[0.99]"
+          className="w-full py-2.5 sm:py-3.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover border border-pink-300/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_8px_22px_rgba(255,107,0,0.3)] text-white font-bold text-xs sm:text-sm transition-all active:scale-[0.99]"
         >
           Find Mobiles
         </button>
