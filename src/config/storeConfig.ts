@@ -50,12 +50,12 @@ export const STORE_CONFIG: StoreConfig = {
   freeShippingThreshold: 1999,
   standardShippingFee: 99,
 
-  // Edit your WhatsApp business phone number here (country code + number, digits only)
-  whatsappNumber: '910000000000',
-  whatsappConfigured: false,
+  // WhatsApp business phone number (country code + number, digits only)
+  whatsappNumber: '919510013940',
+  whatsappConfigured: true,
 
   contact: {
-    phonePlaceholder: '+91 [Store Phone Placeholder]',
+    phonePlaceholder: '+91 95100 13940',
     emailPlaceholder: 'support@[your-domain].example',
     addressPlaceholder: '[Shop No., Main Tech Market Road, Landmark Placeholder]',
     cityPlaceholder: '[Your City, State - PIN Placeholder]',

@@ -51,8 +51,9 @@ export const ContactPage: React.FC = () => {
             },
             {
               icon: Phone,
-              title: 'Phone / Store Desk (Placeholder)',
+              title: 'Phone / WhatsApp Desk',
               value: STORE_CONFIG.contact.phonePlaceholder,
+              href: `tel:+${STORE_CONFIG.whatsappNumber}`,
             },
             {
               icon: Mail,
@@ -64,7 +65,7 @@ export const ContactPage: React.FC = () => {
               title: 'Business Hours',
               value: STORE_CONFIG.contact.supportHours,
             },
-          ].map(({ icon: Icon, title, value }) => (
+          ].map(({ icon: Icon, title, value, href }) => (
             <div
               key={title}
               className="glass-card rounded-2xl p-5 flex items-start gap-4"
@@ -74,7 +75,16 @@ export const ContactPage: React.FC = () => {
               </div>
               <div>
                 <h2 className="font-display font-bold text-sm text-white">{title}</h2>
-                <p className="text-sm text-slate-300 mt-0.5">{value}</p>
+                {href ? (
+                  <a
+                    href={href}
+                    className="text-sm text-slate-300 hover:text-brand-orange transition-colors mt-0.5 inline-block"
+                  >
+                    {value}
+                  </a>
+                ) : (
+                  <p className="text-sm text-slate-300 mt-0.5">{value}</p>
+                )}
               </div>
             </div>
           ))}

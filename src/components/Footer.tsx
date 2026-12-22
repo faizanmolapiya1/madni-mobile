@@ -137,7 +137,12 @@ export const Footer: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-brand-orange shrink-0" />
-                <span>{STORE_CONFIG.contact.phonePlaceholder}</span>
+                <a
+                  href={`tel:+${STORE_CONFIG.whatsappNumber}`}
+                  className="hover:text-brand-orange transition-colors"
+                >
+                  {STORE_CONFIG.contact.phonePlaceholder}
+                </a>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-brand-orange shrink-0" />
