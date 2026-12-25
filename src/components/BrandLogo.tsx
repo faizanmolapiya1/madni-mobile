@@ -104,8 +104,18 @@ const BRAND_LOGO_MAP: Record<string, string> = {
   OPPO: '/images/brands/oppo.svg',
   Realme: '/images/brands/realme.svg',
   Redmi: '/images/brands/redmi.svg',
+  Xiaomi: '/images/brands/xiaomi.svg',
   OnePlus: '/images/brands/oneplus.svg',
   Motorola: '/images/brands/motorola.svg',
+  iQOO: '/images/brands/iqoo.svg',
+  POCO: '/images/brands/poco.svg',
+  Nothing: '/images/brands/nothing.svg',
+  Google: '/images/brands/google.svg',
+  Infinix: '/images/brands/infinix.svg',
+  TECNO: '/images/brands/tecno.svg',
+  Lava: '/images/brands/lava.svg',
+  Honor: '/images/brands/honor.svg',
+  Nokia: '/images/brands/nokia.svg',
 };
 
 export const BrandWordmark: React.FC<{ brand: string; className?: string }> = ({

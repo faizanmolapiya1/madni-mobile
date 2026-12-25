@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { PageHead } from '../components/PageHead';
 import { ProductCard } from '../components/ProductCard';
+import { BrandMarquee } from '../components/BrandMarquee';
 import { MobilePriceFinder } from '../components/MobilePriceFinder';
 import { STORE_CONFIG } from '../config/storeConfig';
 import { ACCESSORY_CATEGORIES, ALL_PRODUCTS, SHOP_BRANDS } from '../data/products';
@@ -225,45 +226,7 @@ export const HomePage: React.FC = () => {
 
       {/* ================= SHOP BY BRAND ================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-        <div className="flex items-end justify-between gap-4 mb-5">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-brand-orange mb-1">
-              Authorized Collections
-            </p>
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white">
-              Shop By Brand
-            </h2>
-          </div>
-          <Link
-            to="/brands"
-            className="inline-flex items-center gap-1 text-sm font-bold text-slate-200 hover:text-brand-orange transition-colors"
-          >
-            <span>All Brands</span>
-            <ChevronRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-4 lg:grid-cols-8 gap-2 sm:gap-3">
-          {SHOP_BRANDS.map((brand) => (
-            <Link
-              key={brand.slug}
-              to={`/brand/${brand.slug}`}
-              aria-label={brand.name}
-              title={brand.name}
-              className="group glass-card glass-card-hover rounded-xl p-1.5 flex items-center justify-center hover:-translate-y-0.5"
-            >
-              <div className="w-full h-11 sm:h-12 rounded-lg glass-product-stage flex items-center justify-center px-2.5 py-2 sm:px-3 sm:py-2.5">
-                <img
-                  src={brand.logo}
-                  alt={brand.name}
-                  loading="lazy"
-                  decoding="async"
-                  className="max-h-5 sm:max-h-6 max-w-full w-auto object-contain group-hover:scale-105 transition-transform duration-200"
-                />
-              </div>
-            </Link>
-          ))}
-        </div>
+        <BrandMarquee />
       </section>
 
       {/* ================= LATEST LAUNCHES (HORIZONTAL SECTION) ================= */}

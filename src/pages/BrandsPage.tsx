@@ -80,7 +80,7 @@ export const BrandsPage: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <PageHead
         title="Brand Collections"
-        description="Explore official brand collections at One Mobile including Apple, Samsung, Vivo, OPPO, Realme, Redmi, OnePlus, and Motorola."
+        description="Explore official smartphone brand collections at One Mobile including Apple, Samsung, Vivo, OPPO, Realme, Redmi, Xiaomi, OnePlus, Motorola, iQOO, POCO, Nothing, Google, Infinix, TECNO, Lava, Honor, and Nokia."
       />
 
       <div className="mb-6">
@@ -88,29 +88,27 @@ export const BrandsPage: React.FC = () => {
           Official Storefronts
         </p>
         <h1 className="font-display font-extrabold text-3xl text-white">
-          Brand Collections
+          {SHOP_BRANDS.length} Indian Smartphone Brands Covered
         </h1>
         <p className="text-sm text-slate-300 mt-1">
-          Tap any brand logo to open its dedicated smartphone collection.
+          Tap any official company logo to open its dedicated smartphone collection.
         </p>
       </div>
 
-      <div className="grid grid-cols-4 lg:grid-cols-8 gap-2 sm:gap-3 mb-10">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 mb-10">
         {SHOP_BRANDS.map((brand) => (
           <Link
             key={brand.slug}
             to={`/brand/${brand.slug}`}
             aria-label={brand.name}
             title={brand.name}
-            className="group glass-card glass-card-hover rounded-xl p-1.5 flex items-center justify-center hover:-translate-y-0.5"
+            className="group bg-white rounded-2xl h-16 sm:h-[72px] px-5 py-3 flex items-center justify-center border-2 border-white/95 shadow-[0_8px_22px_rgba(3,10,26,0.3)] hover:border-cyan-400 hover:ring-4 hover:ring-cyan-400/20 hover:-translate-y-0.5 hover:scale-[1.02] transition-all duration-200"
           >
-            <div className="w-full h-11 sm:h-12 rounded-lg glass-product-stage flex items-center justify-center px-2.5 py-2 sm:px-3 sm:py-2.5">
-              <img
-                src={brand.logo}
-                alt={brand.name}
-                className="max-h-5 sm:max-h-6 max-w-full w-auto object-contain group-hover:scale-105 transition-transform duration-200"
-              />
-            </div>
+            <img
+              src={brand.logo}
+              alt={`${brand.name} official logo`}
+              className="max-h-7 sm:max-h-8 max-w-full w-auto object-contain group-hover:scale-105 transition-transform duration-200"
+            />
           </Link>
         ))}
       </div>
